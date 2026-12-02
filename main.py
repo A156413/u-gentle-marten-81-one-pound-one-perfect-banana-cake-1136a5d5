@@ -6,7 +6,8 @@ of flour, butter, sugar, eggs and very ripe bananas (every amount also
 in grams), with mixing and baking steps, two variation ideas and three
 fail-proof tips, to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
 Deterministic: no network, no randomness, no clock. The text is 980
-characters, inside the 1-1000 character gate.
+characters, inside the 1-1000 character gate; main() refuses to run
+if a future edit pushes it outside that gate.
 """
 import os
 
