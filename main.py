@@ -24,6 +24,13 @@ ENTRY_TEXT = "ONE POUND BANANA CAKE — the five-pound classic.\n\n1 lb (454 g) 
 
 
 def main():
+    # Guard the brief's hard gate: the entry text must stay within
+    # 1-1000 characters. Fail loudly here instead of silently
+    # submitting an over-long entry after a future edit.
+    if not 1 <= len(ENTRY_TEXT) <= 1000:
+        raise SystemExit(
+            f"ENTRY_TEXT is {len(ENTRY_TEXT)} characters, outside the 1-1000 gate"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
